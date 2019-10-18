@@ -10,9 +10,9 @@ The following shows what settings are available and their purpose.
 
 ### Acronym Scheme
 
-*Required*
-*Format*: `acronym_scheme: "value"`
-*Default*: two_letter_limit
+**Required**  
+**Format**: `acronym_scheme: "value"`  
+**Default**: two_letter_limit  
 
 #### Description
 
@@ -26,9 +26,9 @@ The acronym scheme determines how the Glotter should handle file names that cont
 
 ### Project Root
 
-*Optional*
-*Format*: `project_root: "path/to/root"
-*Default*: The directory containing your `.glotter.yml`
+**Optional**  
+**Format**: `project_root: "path/to/root"`  
+**Default**: The directory containing your `.glotter.yml`  
 
 #### Description
 
@@ -38,9 +38,9 @@ This is used as the root directory when scanning the filesystem for scripts and 
 
 ### Source Root
 
-*Optional*
-*Format*: `source_root: "path/to/root"
-*Default*: the value of `project_root`
+**Optional**  
+**Format**: `source_root: "path/to/root"`  
+**Default**: the value of `project_root`  
 
 #### Description
 
