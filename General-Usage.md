@@ -18,7 +18,16 @@ While these each perform a different function (described below), they all take t
 
 ## Download
 
+Download is used to download any required docker images.
+It is invoked using `glotter download` with any of the flags described above.
+
+It is not necessary to invoke download manually before run or test.
+It will be invoked automatically.
+This command is exposed for convenience in cases where you want to have everything you will need downloaded ahead of time.
+
 ## Run
 
+Run is used to execute a specific file.
+
 ## Test
-***
+
