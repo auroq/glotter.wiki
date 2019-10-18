@@ -1,7 +1,7 @@
 All of Glotter's global settings are set in a file called `.glotter.yml` using [YAML syntax](https://yaml.org/)
 This file can be placed anywhere in the filesystem of your project, but it is recommended to place it at the root.
 
-There are two root level sections
+There are two root level sections.
 
 ## Settings
 
