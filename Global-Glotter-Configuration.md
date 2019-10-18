@@ -48,3 +48,79 @@ Source root is the path to the directory containing all of the scripts to run ex
 It can be absolute or relative from `project_root`.
 
 ## Projects
+
+The projects section contains all of the information about each "project" that is implemented in your project.
+Each project has:
+- a key
+- a list of words that make up the name of the project depending on naming scheme
+- a list of the words in the word list that are acronyms
+- a flag of whether the project will require command line arguments
+
+### Format
+
+The format for a project is as follows:
+```yml
+projectkey:
+  words:
+    - "words"
+    - "in"
+    - "project"
+  acronyms:
+    - "acronyms"
+    - "in"
+    - "project"
+  requires_parameters: true
+```
+So for example. Let's say I have three projects named FileIO, Factorial, and HelloWorld.
+FileIO contains an acronym.
+Factorial requires parameters.
+My `projects` section would look like this:
+
+```yml
+projects
+  fileio:
+    words:
+      - "file"
+      - "io"
+    acronyms:
+      - "io"
+    requires_parameters: false
+  factorial:
+    words:
+      - "factorial"
+    requires_parameters: true
+  helloworld:
+    words:
+      - "hello"
+      - "world"
+    requires_parameters: false
+```
+
+## Example
+
+The following is an example of a full `.glotter.yml`
+
+```yml
+settings:
+  acronym_scheme: "two_letter_limit"
+  project_root: "./my_project"
+  source_root: "./sources"
+
+projects
+  fileio:
+    words:
+      - "file"
+      - "io"
+    acronyms:
+      - "io"
+    requires_parameters: false
+  factorial:
+    words:
+      - "factorial"
+    requires_parameters: true
+  helloworld:
+    words:
+      - "hello"
+      - "world"
+    requires_parameters: false
+```
