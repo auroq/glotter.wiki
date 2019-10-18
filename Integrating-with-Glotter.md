@@ -1,6 +1,7 @@
 There are two main parts of integrating with glotter.
 
-## Global Glotter Configuration
+- [Global Glotter Configuration](Global-Glotter-Configuration)
+- [ Directory Level Configuration]( Directory-Level-Configuration)
 
 All of Glotter's global settings are set in a file called `.glotter.yml` using [YAML syntax](https://yaml.org/)
 This file can be placed anywhere in the filesystem of your project, but it is recommended to place it at the root.
@@ -52,5 +53,3 @@ Source root is the path to the directory containing all of the scripts to run ex
 It can be absolute or relative from `project_root`.
 
 ### Projects
-
-## Directory Level Configuration
