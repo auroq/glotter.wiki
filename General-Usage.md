@@ -1,7 +1,10 @@
 Glotter is an execution library for collections of single file scripts.
 It uses Docker to be able to build and run scripts in any language without having to install a local sdk or development environment.
 
-Glotter has three main parts:
+Before Glotter can be used, your project must be configured.
+See [Integrating with Glotter](Integrating-with-Glotter) for more information
+
+The Glotter CLI has three main parts:
 - Download
 - Run
 - Test
@@ -27,7 +30,11 @@ This command is exposed for convenience in cases where you want to have everythi
 
 ## Run
 
-Run is used to execute a specific file.
+Run is used to execute scripts.
+It is invoked using `glotter run` with any of the flags described above.
+If a script requires input, it will prompt for that information.
 
 ## Test
 
+Test is used to execute tests for scripts.
+It is invoked using `glotter test` with any of the flags described above.
