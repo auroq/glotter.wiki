@@ -57,10 +57,17 @@ It has the following methods available.
 In most cases only `run()` should be used in the test. `build` and `cleanup are called by the project fixture as described [above][project-fixture]. However, I can imagine a corner case where `exec` could be useful.
 
 Both `run` and `exec` return the standard output response from the container.
-In other words `exec` will return the response of the command.
-`run` will return the output of the source when run with the provided parameters (if necessary).
+In other words `exec` will return the response of the command as a string.
+`run` will return as a string the output of the source when run with the provided parameters (if necessary).
 This can be saved off and used for assertions. (See [pytest assertion documentation][pytest-assertions] for more information.)
 
+Putting this all together a sample test might looks something like the following:
+```python
+@project_test('my_project_key')
+def test_my_script(my_project_key):
+    actual = my_project_key.run()
+    assert actual.strip() == 'script was run'
+```
 
 ## Project Keys<a name="project-key">
 
