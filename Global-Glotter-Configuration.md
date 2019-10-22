@@ -51,7 +51,7 @@ It can be absolute or relative from `project_root`.
 
 The projects section contains all of the information about each "project" that is implemented in your project.
 Each project has:
-- a key
+- a project key
 - a list of words that make up the name of the project depending on naming scheme
 - a list of the words in the word list that are acronyms
 - a flag of whether the project will require command line arguments
