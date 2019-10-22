@@ -71,9 +71,108 @@ def test_my_script(my_project_key):
 
 ## Project Keys<a name="project-key">
 
+A project key is just a string that refers to a single project that can have multiple source files and/or tests.
+Project keys are defined in the [global glotter configuration][glotter-config-projects].
+In order for tests to run properly the project key used here must refer to a project key specified in the [global glotter configuration][glotter-config-projects].
+It is case sensitive.
+
+In order to make things easier and prevent confusing typos, I recommend saving these strings as constants somewhere in your project or using an enum with a "key" method as seen below:
+
+```python
+class ProjectKeys(Enum):
+    Baklava = auto()
+    BubbleSort = auto()
+    EvenOdd = auto()
+    FileIO = auto()
+    Factorial = auto()
+
+    @property
+    def key(self):
+        return self.name.lower()
+```
+
+> Note for this example to work, the project keys in your [global glotter configuration][glotter-config-projects], must match the names of the enum values letter for letter.
+
 
 ## Example
 
+If we bring this all together, here is an example of a set of tests for a factorial project:
+
+```python
+import pytest
+
+from enum import Enum, auto
+from glotter import project_test, project_fixture
+
+
+class ProjectKeys(Enum):
+    Factorial = auto()
+
+    @property
+    def key(self):
+        return self.name.lower()
+
+
+error_permutations = (
+    'description, cli_args, expected', [
+        (
+            'no input',
+            None,
+            'Please enter an integer'
+        ), (
+            'invalid input: not a number',
+            '"asdf"',
+            'Please enter an integer'
+        ), (
+            'invalid input: negative',
+            '"-1"',
+            'Integer must be positive'
+        )
+    ]
+)
+
+working_permutations = (
+    'description, cli_args, expected', [
+        (
+            'sample input: zero',
+            '"0"',
+            '1'
+        ), (
+            'sample input: one',
+            '1',
+            '1'
+        ), (
+            'sample input: ten',
+            '10',
+            '3628800'
+        )
+    ]
+)
+
+
+@project_fixture(ProjectKeys.Factorial.key)
+def factorial(request):
+    request.param.build()
+    yield request.param
+    request.param.cleanup()
+
+
+@project_test(ProjectKeys.Factorial.key)
+@pytest.mark.parametrize(working_permutations[0], working_permutations[1],
+                         ids=[p[0] for p in working_permutations[1]])
+def test_factorial(description, cli_args, expected, factorial):
+    actual = factorial.run(params=cli_args)
+    assert actual.strip() == expected
+
+
+
+@project_test(ProjectType.Factorial.key)
+@pytest.mark.parametrize(description, error_permutations[0], error_permutations[1],
+                         ids=[p[0] for p in error_permutations[1]])
+def test_factorial_errors(cli_args, expected, factorial):
+    actual = factorial.run(params=cli_args)
+    assert actual.strip() == expected
+```
 
 [pytest]:https://docs.pytest.org/en/latest/
 [pytest-fixture]:https://docs.pytest.org/en/latest/fixture.html
@@ -84,3 +183,6 @@ def test_my_script(my_project_key):
 [project-fixture]:#project-fixture
 
 [directory-config-build]:Directory-Level-Configuration#build
+[glotter-config-projects]:Global-Glotter-Configuration#projects
+
+[sample-programs]:https://github.com/TheRenegadeCoder/sample-programs
